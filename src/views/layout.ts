@@ -114,7 +114,12 @@ export function siteFooter(env: Env) {
   return html`<footer class="site-foot"><div class="wrap">
   <span>${env.APP_NAME}. Whistleblowing channel for EU companies. Data hosted in the EU.</span>
   <span><a href="/legal/privacy">Privacy</a> &nbsp; <a href="/legal/terms">Terms</a> &nbsp; <a href="/security">Security</a></span>
+  ${poweredBy()}
 </div></footer>`;
+}
+
+export function poweredBy() {
+  return html`<span class="powered">Powered by <a href="https://wysb.eu" target="_blank" rel="noopener noreferrer">WYSB</a></span>`;
 }
 
 export function appShell(env: Env, user: SessionUser, current: string, title: string, content: H, scripts: string[] = []) {

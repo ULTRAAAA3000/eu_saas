@@ -2,7 +2,7 @@ import { html, raw } from 'hono/html';
 import type { Env } from '../env';
 import { LOCALE_NAMES, type Locale, type Strings } from '../i18n';
 import { CATEGORIES } from '../lib/cases';
-import { ENVELOPE_SVG, botTraps, page, turnstileWidget } from './layout';
+import { ENVELOPE_SVG, botTraps, page, poweredBy, turnstileWidget } from './layout';
 
 export interface PortalOrg { slug: string; name: string; intro_text: string; public_key: string; locales: string[] }
 
@@ -28,7 +28,7 @@ function band(env: Env, org: PortalOrg, t: Strings, lang: Locale, path: string, 
 }
 
 function footer(env: Env, t: Strings) {
-  return html`<footer class="site-foot"><div class="wrap"><span>${t.safety_tip}</span><span>${env.APP_NAME}</span></div></footer>`;
+  return html`<footer class="site-foot"><div class="wrap"><span>${t.safety_tip}</span><span>${env.APP_NAME}</span>${poweredBy()}</div></footer>`;
 }
 
 export function portalHome(env: Env, org: PortalOrg, t: Strings, lang: Locale) {

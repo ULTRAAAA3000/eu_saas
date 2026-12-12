@@ -455,3 +455,5 @@ main.reporter .choice:has(input:checked) { background: #FFF1EF; box-shadow: inse
 .auth-env .env-slip, .auth-env .env-seal, .portal-art .env-slip, .portal-art .env-seal { animation: none; }
 .slip-seal { top: auto; bottom: 18px; }
 .wrap.section { padding-left: var(--s-5); padding-right: var(--s-5); }
+.powered { white-space: nowrap; }
+.powered a { font-weight: 700; }
