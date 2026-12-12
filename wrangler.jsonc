@@ -17,7 +17,7 @@
   "triggers": { "crons": ["0 7 * * *"] },
   "vars": {
     "APP_NAME": "Tellseal",
-    "APP_URL": "http://localhost:8787",
+    "APP_URL": "https://eu-saas.mrcru96.workers.dev",
     "TURNSTILE_SITE_KEY": "1x00000000000000000000AA",
     "SUPERADMIN_EMAILS": "",
     "PADDLE_ENV": "sandbox",
