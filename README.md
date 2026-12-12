@@ -1,9 +1,9 @@
-# Ombudly
+# Tellseal
 
 Анонимный канал для сообщений о нарушениях (whistleblowing) для компаний.
 Первый рынок: ЕС (Директива 2019/1937, компании от 50 сотрудников). Дальше: США, Великобритания, Австралия как анонимная линия для сотрудников.
 
-Название «Ombudly» рабочее, меняется одной переменной `APP_NAME` в `wrangler.jsonc`.
+Название «Tellseal» рабочее, меняется одной переменной `APP_NAME` в `wrangler.jsonc`.
 
 ## Что уже есть (MVP)
 
@@ -82,8 +82,8 @@ npm test                                 # в другом терминале: �
 
 ```bash
 npx wrangler login
-npx wrangler d1 create ombudly           # вставить database_id в wrangler.jsonc
-npx wrangler r2 bucket create ombudly-files
+npx wrangler d1 create tellseal           # вставить database_id в wrangler.jsonc
+npx wrangler r2 bucket create tellseal-files
 npm run db:migrate
 npx wrangler secret put PEPPER           # длинная случайная строка, никогда не менять
 npx wrangler secret put TURNSTILE_SECRET # из панели Cloudflare Turnstile

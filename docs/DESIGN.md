@@ -1,4 +1,4 @@
-# Ombudly design system
+# Tellseal design system
 
 ## Where the design came from
 
@@ -83,7 +83,7 @@ because that would leak the reporter's IP address.
 ```
 Reporter portal (phone first)      Handler app (desktop first)
 +-----------------------------+    +--------+--------------------------------+
-|//// tint band: company //// |    | Ombudly| Cases                 [Filter] |
+|//// tint band: company //// |    | Tellseal| Cases                 [Filter] |
 +-----------------------------+    |        +--------------------------------+
 | Report a concern            |    | Cases  | Ref    Received  Ack due  ...  |
 | Plain-language promises     |    | Team   | C-0012 3 Dec     in 2 days     |

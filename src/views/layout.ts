@@ -59,8 +59,8 @@ export function brand(env: Env, href = '/') {
   return html`<a class="brand" href="${href}"><span class="brand-mark" aria-hidden="true"></span>${env.APP_NAME}</a>`;
 }
 
-export function siteHeader(env: Env, user: SessionUser | null) {
-  return html`<header class="site-head"><div class="wrap">
+export function siteHeader(env: Env, user: SessionUser | null, dark = false) {
+  return html`<header class="site-head${dark ? ' on-dark' : ''}"><div class="wrap">
   ${brand(env)}
   <nav class="site-nav" aria-label="Main">
     <a href="/#pricing">Pricing</a>

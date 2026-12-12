@@ -41,7 +41,7 @@ form.addEventListener('submit', async (e) => {
     $('#step-form').hidden = true;
     $('#step-recovery').hidden = false;
     $('#copy-recovery').onclick = (ev) => copyText(recoveryCode, ev.target);
-    $('#download-recovery').onclick = () => downloadBlob(new Blob([`Ombudly recovery code for ${f.email.value}\n\n${recoveryCode}\n\nKeep this file offline. It restores access to encrypted reports.\n`], { type: 'text/plain' }), 'ombudly-recovery-code.txt');
+    $('#download-recovery').onclick = () => downloadBlob(new Blob([`Tellseal recovery code for ${f.email.value}\n\n${recoveryCode}\n\nKeep this file offline. It restores access to encrypted reports.\n`], { type: 'text/plain' }), 'tellseal-recovery-code.txt');
     $('#saved').onchange = (ev) => { $('#continue').disabled = !ev.target.checked; };
     $('#continue').onclick = () => { location.href = '/app/settings'; };
     window.scrollTo(0, 0);

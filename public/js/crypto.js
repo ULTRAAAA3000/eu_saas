@@ -1,4 +1,4 @@
-// Ombudly client-side cryptography. Everything uses the browser's Web Crypto API.
+// Tellseal client-side cryptography. Everything uses the browser's Web Crypto API.
 //
 // - Secrets (passwords, case codes, recovery codes) -> PBKDF2-SHA256 -> 512 bits:
 //     first half  = auth key sent to the server (server hashes it again)
