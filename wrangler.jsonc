@@ -9,7 +9,7 @@
   "d1_databases": [
     { "binding": "DB", "database_name": "tellseal", "database_id": "6446bd14-8e80-40dc-af84-218dd72c43ba", "migrations_dir": "migrations" }
   ],
-  "r2_buckets": [{ "binding": "FILES", "tellseal": "tellseal-files" }],
+  "r2_buckets": [{ "binding": "FILES", "bucket_name": "tellseal-files" }],
   "ratelimits": [
     { "name": "RL_STRICT", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } },
     { "name": "RL_API", "namespace_id": "1002", "simple": { "limit": 120, "period": 60 } }

@@ -17,12 +17,37 @@ const app = new Hono<AppEnv>();
 
 app.use('*', securityHeaders);
 app.use('*', sameOrigin);
+// Refuse to run auth without the pepper: hashes would be weak and HMAC fails on an empty key.
+app.use('/api/*', async (c, next) => {
+  if (!c.env.PEPPER || c.env.PEPPER.length < 32)
+    return c.json({ error: 'The server is not configured yet (PEPPER secret missing). Open /healthz for details.' }, 503);
+  return next();
+});
 
 // Reporter API and pages never touch the session cookie.
 app.route('/api/r', reporterApi);
 app.route('/api/billing', billingApi);
 
-app.get('/healthz', (c) => c.json({ ok: true }));
+/** Setup check: shows which configuration pieces are missing, never their values. */
+app.get('/healthz', async (c) => {
+  const env = c.env;
+  let database = 'ok';
+  try { await env.DB.prepare('SELECT 1 FROM orgs LIMIT 1').all(); }
+  catch (e: any) { database = /no such table/i.test(String(e?.message)) ? 'migrations not applied' : 'not reachable'; }
+  let files = 'ok';
+  try { await env.FILES.head('healthz'); } catch { files = 'not reachable'; }
+  const checks = {
+    database,
+    files,
+    pepper_secret: env.PEPPER && env.PEPPER.length >= 32 ? 'ok' : 'missing or shorter than 32 characters',
+    turnstile_secret: !env.TURNSTILE_SITE_KEY ? 'turnstile off' : env.TURNSTILE_SECRET ? 'ok' : 'missing',
+    app_url_https: env.APP_URL.startsWith('https://') ? 'ok' : 'APP_URL is not https',
+  };
+  const ok = Object.values(checks).every((v) => v === 'ok' || v === 'turnstile off');
+  return c.json({ ok, checks }, ok ? 200 : 503);
+});
+
+
 
 async function loadPortal(c: any): Promise<PortalOrg | null> {
   const o = await c.env.DB.prepare(`SELECT slug, name, intro_text, public_key, locales FROM orgs WHERE slug = ? AND status = 'active'`)
@@ -68,7 +93,9 @@ app.get('/admin', (c) => (isSuperadmin(c.env, c.get('user')) ? c.html(adminPage(
 
 app.notFound((c) => (c.req.path.startsWith('/api/') ? c.json({ error: 'Not found.' }, 404) : c.html(notFound(c.env), 404)));
 app.onError((err, c) => {
-  console.error('unhandled', err?.message);
+  console.error('unhandled', c.req.method, c.req.path, err?.message);
+  if (/no such table/i.test(String(err?.message)))
+    return c.json({ error: 'The database is not set up yet (migrations not applied). Open /healthz for details.' }, 503);
   return c.req.path.startsWith('/api/') ? c.json({ error: 'Something went wrong on our side. Try again.' }, 500) : c.text('Something went wrong.', 500);
 });
 

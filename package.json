@@ -6,7 +6,7 @@
     "dev": "wrangler dev",
     "db:migrate:local": "wrangler d1 migrations apply tellseal --local",
     "db:migrate": "wrangler d1 migrations apply tellseal --remote",
-    "deploy": "wrangler deploy",
+    "deploy": "wrangler d1 migrations apply tellseal --remote && wrangler deploy",
     "typecheck": "tsc",
     "test": "node test/e2e.mjs"
   },
