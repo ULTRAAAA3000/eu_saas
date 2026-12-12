@@ -246,3 +246,12 @@ fieldset.field legend { padding: 0; }
 .files .btn-quiet { padding-left: 0; }
 .app-nav .who .btn-quiet { padding-left: 0; }
 .ml { margin-left: var(--s-2); }
+@media (max-width: 600px) {
+  .site-nav a:not(.btn) { display: none; }
+  .site-nav a[href="/login"] { display: inline; }
+  .hero .slip { transform: none; }
+  .pricing thead { display: none; }
+  .pricing, .pricing tbody, .pricing tr, .pricing td { display: block; width: 100%; }
+  .pricing tr { border-bottom: 1px solid var(--rule); padding: var(--s-3) 0; }
+  .pricing td { border: 0; padding: 2px var(--s-4); }
+}

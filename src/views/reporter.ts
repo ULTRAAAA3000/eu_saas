@@ -6,7 +6,7 @@ import { botTraps, page, turnstileWidget } from './layout';
 
 export interface PortalOrg { slug: string; name: string; intro_text: string; public_key: string; locales: string[] }
 
-const fmt = (s: string, org: string) => s.replace('{org}', org);
+const fmt = (s: string, org: string) => (org.endsWith('.') ? s.replace('{org}.', org) : s).replace('{org}', org);
 const jsonScript = (id: string, v: unknown) => raw(`<script type="application/json" id="${id}">${JSON.stringify(v).replace(/</g, '\\u003c')}</script>`);
 
 function band(env: Env, org: PortalOrg, t: Strings, lang: Locale, path: string) {
