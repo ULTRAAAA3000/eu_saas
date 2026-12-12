@@ -1,0 +1,30 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tellseal",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": false },
+  "observability": { "enabled": true, "head_sampling_rate": 1 },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "tellseal", "database_id": "REPLACE_WITH_D1_ID", "migrations_dir": "migrations" }
+  ],
+  "r2_buckets": [{ "binding": "FILES", "bucket_name": "tellseal-files" }],
+  "ratelimits": [
+    { "name": "RL_STRICT", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } },
+    { "name": "RL_API", "namespace_id": "1002", "simple": { "limit": 120, "period": 60 } }
+  ],
+  "triggers": { "crons": ["0 7 * * *"] },
+  "vars": {
+    "APP_NAME": "Tellseal",
+    "APP_URL": "http://localhost:8787",
+    "TURNSTILE_SITE_KEY": "1x00000000000000000000AA",
+    "SUPERADMIN_EMAILS": "",
+    "PADDLE_ENV": "sandbox",
+    "PADDLE_CLIENT_TOKEN": "",
+    "PADDLE_PRICE_STARTER": "",
+    "PADDLE_PRICE_GROWTH": "",
+    "PADDLE_PRICE_PARTNER": ""
+  }
+  // Secrets (wrangler secret put): TURNSTILE_SECRET, PEPPER, PADDLE_WEBHOOK_SECRET
+}
