@@ -457,3 +457,12 @@ main.reporter .choice:has(input:checked) { background: #FFF1EF; box-shadow: inse
 .wrap.section { padding-left: var(--s-5); padding-right: var(--s-5); }
 .powered { white-space: nowrap; }
 .powered a { font-weight: 700; }
+.legal h2 { font-size: var(--t-25); margin-top: var(--s-6); }
+.legal ul { padding-left: 1.25rem; }
+.legal li { margin-bottom: var(--s-2); }
+.wrap.prose.legal > .legal-table { max-width: 100%; }
+.legal-table { width: 100%; border-collapse: collapse; background: var(--sheet); border: 1px solid var(--rule); font-size: var(--t-13); margin: var(--s-4) 0; }
+.legal-table th, .legal-table td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--rule); }
+.legal-table th { background: #EEF1F6; }
+mark.ph-legal { background: #FFE58A; color: var(--graphite); padding: 0 4px; border-radius: 3px; font-weight: 600; font-size: .92em; }
+@media (max-width: 700px) { .legal-table { display: block; overflow-x: auto; } }

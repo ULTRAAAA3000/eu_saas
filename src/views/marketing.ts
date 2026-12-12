@@ -1,4 +1,6 @@
 import { html, raw } from 'hono/html';
+import { privacyBody } from '../legal/privacy';
+import { termsBody } from '../legal/terms';
 import type { Env, SessionUser } from '../env';
 import { ENVELOPE_SVG, authSplit, page, siteFooter, siteHeader } from './layout';
 
@@ -143,16 +145,14 @@ ${siteFooter(env)}`,
 }
 
 export function legalPage(env: Env, user: SessionUser | null, kind: 'privacy' | 'terms') {
-  const body = kind === 'privacy'
-    ? html`
-<h2>Reporters</h2><p>We do not collect names, IP addresses or device identifiers from people who use a reporting page. Report contents are encrypted in the browser and can only be read by the company's appointed handlers. The company is the controller for report data; we act as processor.</p>
-<h2>Customers</h2><p>For company accounts we store the name and email of each handler, sign-in records and billing details handled by our payment provider, Paddle.</p>
-<h2>Retention</h2><p>Companies delete cases when they are no longer needed. Deleted cases and files are removed immediately from our database and storage.</p>`
-    : html`
-<p>You are responsible for appointing impartial handlers, following up on reports and meeting the deadlines that apply to you. We provide the software and keep it available and secure. Because reports are end-to-end encrypted, we cannot recover them if you lose all passwords and your recovery code.</p>`;
-  return page({ env, title: `${kind === 'privacy' ? 'Privacy' : 'Terms'} | ${env.APP_NAME}`,
-    body: html`<div class="dark-top">${siteHeader(env, user, true)}<section class="page-hero"><div class="wrap"><h1>${kind === 'privacy' ? 'Privacy notice' : 'Terms of service'}</h1><p class="lede">Draft for the MVP. The final text comes from the operating company before launch.</p></div></section></div>
-<main id="main"><div class="wrap prose section">${body}</div></main>${siteFooter(env)}` });
+  const title = kind === 'privacy' ? 'Privacy policy' : 'Terms of service';
+  const lede = kind === 'privacy'
+    ? 'What we collect, what we deliberately do not, and how reporters stay anonymous.'
+    : 'The agreement between your organisation and us for using the reporting channel.';
+  const body = kind === 'privacy' ? privacyBody(env.APP_NAME) : termsBody(env.APP_NAME);
+  return page({ env, title: `${title} | ${env.APP_NAME}`,
+    body: html`<div class="dark-top">${siteHeader(env, user, true)}<section class="page-hero"><div class="wrap"><h1>${title}</h1><p class="lede">${lede}</p></div></section></div>
+<main id="main"><div class="wrap prose section legal">${body}</div></main>${siteFooter(env)}` });
 }
 
 export function notFound(env: Env) {
