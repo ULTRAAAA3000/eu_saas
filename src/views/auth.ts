@@ -1,6 +1,6 @@
 import { html } from 'hono/html';
 import type { Env } from '../env';
-import { botTraps, brand, page, turnstileWidget } from './layout';
+import { authSplit, botTraps, brand, page, turnstileWidget } from './layout';
 
 const COUNTRIES: [string, string][] = [
   ['AT', 'Austria'], ['BE', 'Belgium'], ['BG', 'Bulgaria'], ['HR', 'Croatia'], ['CY', 'Cyprus'], ['CZ', 'Czechia'], ['DK', 'Denmark'], ['EE', 'Estonia'],
@@ -17,8 +17,8 @@ function field(name: string, label: string, input: unknown, help?: string) {
 export function signupPage(env: Env) {
   return page({
     env, title: `Create your account | ${env.APP_NAME}`, turnstile: true, scripts: ['/js/pages/signup.js'],
-    body: html`<main id="main" class="auth">
-  <p>${brand(env)}</p>
+    body: authSplit(env, html`
+  <p class="auth-brand">${brand(env)}</p>
   <section id="step-form">
     <h1>Create your account</h1>
     <p class="muted">30 days free, no card needed.</p>
@@ -48,15 +48,15 @@ export function signupPage(env: Env) {
     <div class="field"><label class="choice"><input type="checkbox" id="saved"> <span>I saved the recovery code somewhere safe, outside this computer.</span></label></div>
     <button class="btn btn-primary" type="button" id="continue" disabled>Go to dashboard</button>
   </section>
-</main>`,
+`),
   });
 }
 
 export function loginPage(env: Env) {
   return page({
     env, title: `Sign in | ${env.APP_NAME}`, turnstile: true, scripts: ['/js/pages/login.js'],
-    body: html`<main id="main" class="auth">
-  <p>${brand(env)}</p>
+    body: authSplit(env, html`
+  <p class="auth-brand">${brand(env)}</p>
   <h1>Sign in</h1>
   <div class="form-error" id="form-error" role="alert"></div>
   <form id="login" novalidate>
@@ -66,15 +66,15 @@ export function loginPage(env: Env) {
     <button class="btn btn-primary" type="submit">Sign in</button>
   </form>
   <p class="small muted">Forgot your password? <a href="/recover">Use your recovery code</a>. New here? <a href="/signup">Create an account</a></p>
-</main>`,
+`),
   });
 }
 
 export function unlockPage(env: Env) {
   return page({
     env, title: `Unlock | ${env.APP_NAME}`, scripts: ['/js/pages/unlock.js'], noindex: true,
-    body: html`<main id="main" class="auth">
-  <p>${brand(env)}</p>
+    body: authSplit(env, html`
+  <p class="auth-brand">${brand(env)}</p>
   <h1>Unlock your reports</h1>
   <p class="muted">Your keys are cleared when you close the browser. Enter your password to read reports again.</p>
   <div class="form-error" id="form-error" role="alert"></div>
@@ -82,15 +82,15 @@ export function unlockPage(env: Env) {
     ${field('password', 'Password', html`<input class="input" id="password" name="password" type="password" required autocomplete="current-password">`)}
     <button class="btn btn-primary" type="submit">Unlock</button>
   </form>
-</main>`,
+`),
   });
 }
 
 export function recoverPage(env: Env) {
   return page({
     env, title: `Recover access | ${env.APP_NAME}`, turnstile: true, scripts: ['/js/pages/recover.js'],
-    body: html`<main id="main" class="auth">
-  <p>${brand(env)}</p>
+    body: authSplit(env, html`
+  <p class="auth-brand">${brand(env)}</p>
   <h1>Recover access</h1>
   <p class="muted">For account owners. Use the recovery code you saved when you created the account, then choose a new password.</p>
   <div class="form-error" id="form-error" role="alert"></div>
@@ -102,15 +102,15 @@ export function recoverPage(env: Env) {
     <button class="btn btn-primary" type="submit">Set new password</button>
   </form>
   <p class="small muted">Not the owner? Ask your account owner to invite you again.</p>
-</main>`,
+`),
   });
 }
 
 export function invitePage(env: Env) {
   return page({
     env, title: `Join your team | ${env.APP_NAME}`, turnstile: true, scripts: ['/js/pages/invite.js'], noindex: true,
-    body: html`<main id="main" class="auth">
-  <p>${brand(env)}</p>
+    body: authSplit(env, html`
+  <p class="auth-brand">${brand(env)}</p>
   <h1 id="title">Join your team</h1>
   <div class="form-error" id="form-error" role="alert"></div>
   <form id="invite" novalidate hidden>
@@ -121,6 +121,6 @@ export function invitePage(env: Env) {
     ${turnstileWidget(env)}
     <button class="btn btn-primary" type="submit">Join and sign in</button>
   </form>
-</main>`,
+`),
   });
 }

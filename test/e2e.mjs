@@ -89,7 +89,7 @@ try {
   assert(/^[A-Z2-9]{4}(-[A-Z2-9]{4}){4}$/.test(caseCode), 'case code format');
   assert(ref === 'C-0001', 'first case ref');
   assert((await ctxR.cookies()).length === 0, 'reporter has no cookies');
-  await r.waitForTimeout(500);
+  await r.waitForTimeout(1200);
   await shot(r, '06-receipt');
   ok(`reporter sent case ${ref} with an encrypted file; no cookies set`);
 

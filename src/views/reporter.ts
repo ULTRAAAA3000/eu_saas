@@ -2,21 +2,28 @@ import { html, raw } from 'hono/html';
 import type { Env } from '../env';
 import { LOCALE_NAMES, type Locale, type Strings } from '../i18n';
 import { CATEGORIES } from '../lib/cases';
-import { botTraps, page, turnstileWidget } from './layout';
+import { ENVELOPE_SVG, botTraps, page, turnstileWidget } from './layout';
 
 export interface PortalOrg { slug: string; name: string; intro_text: string; public_key: string; locales: string[] }
 
 const fmt = (s: string, org: string) => (org.endsWith('.') ? s.replace('{org}.', org) : s).replace('{org}', org);
 const jsonScript = (id: string, v: unknown) => raw(`<script type="application/json" id="${id}">${JSON.stringify(v).replace(/</g, '\\u003c')}</script>`);
 
-function band(env: Env, org: PortalOrg, t: Strings, lang: Locale, path: string) {
-  return html`<header class="tint-band"><div class="wrap band-row">
-  <div><div class="org">${org.name}</div><div class="sub">${t.portal_title}</div></div>
-  ${org.locales.length > 1 ? html`<form class="lang-switch" method="get" action="${path}">
-    <label for="lang">${t.language}</label>
-    <select id="lang" name="lang" data-autosubmit>${org.locales.map((l) => html`<option value="${l}" ${l === lang ? raw('selected') : ''}>${LOCALE_NAMES[l as Locale] ?? l}</option>`)}</select>
-    <noscript><button class="btn btn-small btn-secondary" type="submit">OK</button></noscript>
-  </form>` : ''}
+function band(env: Env, org: PortalOrg, t: Strings, lang: Locale, path: string, title: string, lede?: string, art = false) {
+  const home = `/r/${org.slug}${lang !== org.locales[0] ? `?lang=${lang}` : ''}`;
+  return html`<header class="tint-band portal-hero"><div class="wrap">
+  <div class="band-row">
+    <a class="org" href="${home}">${org.name}</a>
+    ${org.locales.length > 1 ? html`<form class="lang-switch" method="get" action="${path}">
+      <label for="lang">${t.language}</label>
+      <select id="lang" name="lang" data-autosubmit>${org.locales.map((l) => html`<option value="${l}" ${l === lang ? raw('selected') : ''}>${LOCALE_NAMES[l as Locale] ?? l}</option>`)}</select>
+      <noscript><button class="btn btn-small btn-secondary" type="submit">OK</button></noscript>
+    </form>` : ''}
+  </div>
+  <div class="portal-hero-grid${art ? ' with-art' : ''}">
+    <div><h1>${title}</h1>${lede ? html`<p class="lede">${lede}</p>` : ''}</div>
+    ${art ? html`<div class="portal-art" aria-hidden="true">${raw(ENVELOPE_SVG)}</div>` : ''}
+  </div>
 </div></header>`;
 }
 
@@ -29,10 +36,8 @@ export function portalHome(env: Env, org: PortalOrg, t: Strings, lang: Locale) {
   const q = lang !== org.locales[0] ? `?lang=${lang}` : '';
   return page({
     env, lang, title: `${t.portal_title} | ${org.name}`, noindex: true, scripts: ['/js/pages/reporter-common.js'],
-    body: html`${band(env, org, t, lang, base)}
+    body: html`${band(env, org, t, lang, base, t.portal_title, fmt(t.portal_intro, org.name), true)}
 <main class="reporter" id="main"><div class="wrap">
-  <h1>${t.portal_title}</h1>
-  <p>${fmt(t.portal_intro, org.name)}</p>
   ${org.intro_text ? html`<div class="notice"><p class="report-body">${org.intro_text}</p></div>` : ''}
   <ul class="promises">
     <li><strong>${t.promise_anon_t}</strong><span class="muted">${t.promise_anon_d}</span></li>
@@ -54,12 +59,10 @@ export function portalNew(env: Env, org: PortalOrg, t: Strings, lang: Locale) {
     html`<div class="field" data-field="${name}"><label for="${name}">${label}</label>${help ? html`<p class="help">${help}</p>` : ''}${input}<p class="error" id="${name}-error" hidden></p></div>`;
   return page({
     env, lang, title: `${t.form_title} | ${org.name}`, noindex: true, turnstile: true, scripts: ['/js/pages/reporter-common.js', '/js/pages/report-new.js'],
-    body: html`${band(env, org, t, lang, `${base}/new`)}
+    body: html`${band(env, org, t, lang, `${base}/new`, t.form_title, t.promise_enc_d.replace('{org}', org.name))}
 <main class="reporter" id="main" data-slug="${org.slug}" data-lang="${lang}" data-org-key="${org.public_key}"><div class="wrap">
   ${jsonScript('i18n', t)}
   <section id="form-section">
-    <p><a href="${base}${lang !== org.locales[0] ? `?lang=${lang}` : ''}">${org.name}</a></p>
-    <h1>${t.form_title}</h1>
     <div class="form-error" id="form-error" role="alert"></div>
     <form id="report" novalidate>
       <fieldset class="field" data-field="category"><legend class="label">${t.category_label}</legend><p class="help">${t.category_help}</p>
@@ -80,6 +83,7 @@ export function portalNew(env: Env, org: PortalOrg, t: Strings, lang: Locale) {
     <h1 tabindex="-1" id="receipt-title">${t.receipt_title}</h1>
     <p>${t.receipt_save}</p>
     <div class="slip" id="slip">
+      <span class="slip-seal" aria-hidden="true"></span>
       <p class="slip-label">${t.receipt_label}</p>
       <p class="slip-code" id="case-code"></p>
       <button class="btn btn-secondary btn-small" type="button" id="copy-code">${t.copy}</button>
@@ -97,12 +101,10 @@ export function portalCheck(env: Env, org: PortalOrg, t: Strings, lang: Locale) 
   const base = `/r/${org.slug}`;
   return page({
     env, lang, title: `${t.check_title} | ${org.name}`, noindex: true, turnstile: true, scripts: ['/js/pages/reporter-common.js', '/js/pages/report-check.js'],
-    body: html`${band(env, org, t, lang, `${base}/check`)}
+    body: html`${band(env, org, t, lang, `${base}/check`, t.check_title, t.code_help)}
 <main class="reporter" id="main" data-slug="${org.slug}" data-lang="${lang}"><div class="wrap">
   ${jsonScript('i18n', t)}
   <section id="login-section">
-    <p><a href="${base}${lang !== org.locales[0] ? `?lang=${lang}` : ''}">${org.name}</a></p>
-    <h1>${t.check_title}</h1>
     <div class="form-error" id="form-error" role="alert"></div>
     <form id="check" novalidate>
       <div class="field"><label for="code">${t.code_label}</label><p class="help">${t.code_help}</p>

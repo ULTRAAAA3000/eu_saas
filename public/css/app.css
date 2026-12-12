@@ -372,3 +372,86 @@ fieldset.field legend { padding: 0; }
   .pc-row { grid-template-columns: 1fr; gap: 4px; }
 }
 @media (max-width: 600px) { .site-head.on-dark .site-nav a[href="/login"] { display: inline; } .hero2 { padding-top: var(--s-5); } }
+
+/* ---------- v2 applied everywhere ---------- */
+/* Primary actions use sealing-wax red; ink stays for structure and secondary actions. */
+.btn-primary { background: var(--wax); border-color: var(--wax); color: #fff; box-shadow: 0 4px 14px rgba(179,38,30,.22); }
+.btn-primary:hover { background: var(--wax-hover); border-color: var(--wax-hover); color: #fff; }
+.btn-secondary { border-width: 2px; }
+h1 { letter-spacing: -0.015em; }
+
+/* Generic page hero for content pages */
+.page-hero { position: relative; z-index: 1; padding: var(--s-7) 0 var(--s-7); }
+.page-hero h1 { color: #fff; font-size: clamp(2.2rem, 4.6vw, 3.4rem); line-height: 1.05; max-width: 18ch; }
+.page-hero .lede { color: rgba(255,255,255,.8); font-size: var(--t-20); max-width: 36rem; margin: 0; }
+.dark-top + main .section { border-top: 0; }
+
+/* Reporter portal hero */
+.portal-hero { position: relative; overflow: hidden; }
+.portal-hero::after { content: ""; position: absolute; right: -15%; bottom: -70%; width: 60%; height: 140%; background: radial-gradient(closest-side, rgba(201,211,230,.14), transparent); pointer-events: none; }
+.portal-hero .wrap { position: relative; z-index: 1; padding-top: var(--s-4); padding-bottom: var(--s-7); }
+.portal-hero .org { font: 600 var(--t-20)/1.2 var(--font-head); color: #fff; text-decoration: none; }
+.portal-hero-grid { display: grid; grid-template-columns: 1fr; gap: var(--s-6); align-items: center; margin-top: var(--s-6); max-width: calc(var(--measure) + 48px); }
+.portal-hero-grid.with-art { grid-template-columns: 1.2fr 1fr; max-width: 72rem; }
+.portal-hero h1 { color: #fff; font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.06; margin-bottom: var(--s-4); }
+.portal-hero .lede { color: rgba(255,255,255,.82); font-size: var(--t-20); max-width: 34rem; margin: 0; }
+.portal-art { max-width: 380px; justify-self: end; width: 100%; }
+@media (max-width: 760px) { .portal-hero-grid.with-art { grid-template-columns: 1fr; } .portal-art { max-width: 260px; justify-self: start; } }
+main.reporter { padding-top: var(--s-6); }
+main.reporter form#report, main.reporter form#check { background: var(--sheet); border: 1px solid var(--rule); border-radius: var(--r-panel); padding: var(--s-5); box-shadow: 0 10px 30px rgba(18,28,51,.06); }
+main.reporter .promises { border-top: 0; display: grid; gap: var(--s-3); }
+main.reporter .promises li { background: var(--sheet); border: 1px solid var(--rule); border-left: 4px solid var(--wax); border-radius: var(--r-control); padding: var(--s-4); }
+main.reporter .choice { padding: 6px var(--s-3); border-radius: var(--r-control); }
+main.reporter .choice:has(input:checked) { background: #FFF1EF; box-shadow: inset 0 0 0 1px #F2C4BE; }
+.choice input { accent-color: var(--wax); }
+
+/* Receipt slip gets a wax seal */
+.slip { box-shadow: 0 18px 40px rgba(18,28,51,.12); }
+.slip-seal { position: absolute; right: 18px; top: 18px; width: 54px; height: 54px; border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #D9473C, #B3261E 60%, #7E1711); box-shadow: 0 4px 10px rgba(126,23,17,.35); }
+.slip-seal::after { content: ""; position: absolute; inset: 9px; border: 2px solid rgba(126,23,17,.7); border-radius: 50%; }
+.slip.is-new .slip-seal { animation: seal-press 500ms ease-out 350ms both; }
+
+/* Auth split screen */
+.auth-split { display: grid; grid-template-columns: minmax(320px, 0.9fr) 1.1fr; min-height: 100vh; }
+.auth-art { background-color: var(--ink); background-image: var(--tint-pattern-dark); color: #fff; padding: var(--s-6); display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; }
+.auth-art .brand { color: #fff; }
+.auth-art .brand-mark { background-image: var(--tint-pattern-dark); }
+.auth-env { max-width: 420px; width: 100%; margin: var(--s-6) auto; }
+.auth-tagline { font: 600 var(--t-25)/1.25 var(--font-head); max-width: 20ch; margin: 0; }
+.auth-split .auth { margin: 0; padding: var(--s-8) var(--s-6); max-width: 30rem; align-self: center; width: 100%; justify-self: center; }
+.auth-split .auth h1 { font-size: var(--t-39); }
+.auth-brand { display: none; }
+@media (max-width: 860px) {
+  .auth-split { grid-template-columns: 1fr; }
+  .auth-art { padding: var(--s-4) var(--s-5); flex-direction: row; align-items: center; }
+  .auth-env, .auth-tagline { display: none; }
+  .auth-split .auth { padding: var(--s-6) var(--s-5); }
+}
+
+/* Handler app: dark sidebar */
+.app-nav { background-color: var(--night); background-image: var(--tint-pattern-dark); border-right: 0; color: #fff; }
+.app-nav .brand { color: #fff; }
+.app-nav .brand-mark { background-image: var(--tint-pattern-dark); }
+.app-nav a.nav { color: rgba(255,255,255,.78); }
+.app-nav a.nav:hover { background: rgba(255,255,255,.08); color: #fff; }
+.app-nav a.nav[aria-current="page"] { background: rgba(255,255,255,.12); color: #fff; box-shadow: inset 3px 0 0 var(--wax); }
+.app-nav .who { color: rgba(255,255,255,.6); border-top-color: rgba(255,255,255,.14); }
+.app-nav .who .btn-quiet { color: #fff; }
+.app-main > header h1 { font-size: var(--t-39); }
+.stats { gap: var(--s-4); }
+.stats li { background: var(--sheet); border: 1px solid var(--rule); border-radius: var(--r-panel); padding: var(--s-4) var(--s-5); min-width: 170px; border-top: 4px solid var(--ink); }
+.stats li.bad { border-top-color: var(--wax); background: #FFF6F5; }
+.stats b { font-size: var(--t-31); }
+.table { box-shadow: 0 10px 30px rgba(18,28,51,.05); }
+.table th { background: #EEF1F6; }
+.filters a[aria-current="true"] { background: var(--wax); border-color: var(--wax); }
+.panel { box-shadow: 0 10px 30px rgba(18,28,51,.05); }
+.empty { border: 2px dashed var(--tint); }
+.thread li.from-staff::before { background: var(--wax); }
+.recovery { background: var(--night); color: #fff; }
+.app-main .panel h2 { font-size: var(--t-20); }
+@media (max-width: 800px) { .app-nav .who { color: rgba(255,255,255,.7); } }
+.auth-env .env-slip, .auth-env .env-seal, .portal-art .env-slip, .portal-art .env-seal { animation: none; }
+.slip-seal { top: auto; bottom: 18px; }
+.wrap.section { padding-left: var(--s-5); padding-right: var(--s-5); }
