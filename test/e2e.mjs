@@ -9,7 +9,7 @@ const { chromium } = require('playwright');
 const BASE = process.env.BASE_URL || 'http://localhost:8787';
 const SHOTS = process.env.SHOTS_DIR || '';
 const stamp = Date.now().toString(36);
-const owner = { email: `owner-${stamp}@example.com`, password: 'correct horse battery staple', org: `Acme ${stamp}`, slug: `acme-${stamp}` };
+const owner = { email: process.env.OWNER_EMAIL || `owner-${stamp}@example.com`, password: 'correct horse battery staple', org: `Acme ${stamp}`, slug: `acme-${stamp}` };
 const errors = [];
 let step = 0;
 const ok = (msg) => console.log(`  ✓ ${++step}. ${msg}`);
@@ -21,6 +21,7 @@ function watch(page, label) {
   page.on('pageerror', (e) => errors.push(`[${label}] ${e.message}`));
 }
 
+const DSF = Number(process.env.DSF || 1);
 const browser = await chromium.launch();
 try {
   // Security headers and CSRF.
@@ -37,7 +38,7 @@ try {
   ok('security headers, origin check and auth guard');
 
   // 1. Owner signs up.
-  const ctxA = await browser.newContext({ viewport: { width: 1280, height: 860 } });
+  const ctxA = await browser.newContext({ viewport: { width: 1280, height: 860 }, deviceScaleFactor: DSF });
   const a = await ctxA.newPage(); watch(a, 'owner');
   await a.goto(`${BASE}/`); await shot(a, '01-landing');
   await a.goto(`${BASE}/signup`);
@@ -88,6 +89,7 @@ try {
   assert(/^[A-Z2-9]{4}(-[A-Z2-9]{4}){4}$/.test(caseCode), 'case code format');
   assert(ref === 'C-0001', 'first case ref');
   assert((await ctxR.cookies()).length === 0, 'reporter has no cookies');
+  await r.waitForTimeout(500);
   await shot(r, '06-receipt');
   ok(`reporter sent case ${ref} with an encrypted file; no cookies set`);
 
@@ -181,6 +183,8 @@ try {
   // 8. Platform admin page (owner email is superadmin in .dev.vars only if configured).
   const adm = await cpage.goto(`${BASE}/admin`);
   console.log(`  · /admin status for this owner: ${adm.status()} (200 only if email is in SUPERADMIN_EMAILS)`);
+  if (adm.status() === 200) { await cpage.waitForSelector('#orgs table'); await shot(cpage, '11-admin'); }
+  await cpage.goto(`${BASE}/app`); await cpage.waitForSelector('a.rowlink'); await shot(cpage, '07b-cases-after');
 
   const benign = errors.filter((e) => !/Failed to load resource: the server responded with a status of (401|404)/.test(e));
   assert(benign.length === 0, `no console errors (CSP or JS):\n${benign.join('\n')}`);
