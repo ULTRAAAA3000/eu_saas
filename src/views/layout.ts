@@ -113,7 +113,7 @@ export function siteHeader(env: Env, user: SessionUser | null, dark = false) {
 export function siteFooter(env: Env) {
   return html`<footer class="site-foot"><div class="wrap">
   <span>${env.APP_NAME}. Whistleblowing channel for EU companies. Data hosted in the EU.</span>
-  <span><a href="/legal/privacy">Privacy</a> &nbsp; <a href="/legal/terms">Terms</a> &nbsp; <a href="/security">Security</a></span>
+  <span><a href="/legal/privacy">Privacy</a> &nbsp; <a href="/legal/terms">Terms</a> &nbsp; <a href="/security">Security</a> &nbsp; <a href="https://gladnod.cc">Cookie consent by Gladnod</a></span>
   ${poweredBy()}
 </div></footer>`;
 }
